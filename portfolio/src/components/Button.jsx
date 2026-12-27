@@ -1,7 +1,7 @@
 // One reusable button/link component, so every button on the site looks the same.
 // variant="primary"   -> bright outline that fills on hover
 // variant="secondary" -> quiet outline
-// variant="accent"    -> gold outline
+// variant="accent"    -> blue outline
 export default function Button({ href, variant = "primary", children, className = "" }) {
   const base =
     "inline-flex items-center justify-center gap-2.5 border px-6 py-3 text-sm font-medium transition-colors duration-300";

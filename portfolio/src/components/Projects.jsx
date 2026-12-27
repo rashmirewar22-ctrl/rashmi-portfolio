@@ -7,7 +7,7 @@ export default function Projects() {
     <Section
       id="projects"
       accent="Projects"
-      subtitle="Three React applications I built and deployed. Each one has a live demo you can try."
+      subtitle="A SaaS platform I contributed to at Serviwo, plus three React applications I built and deployed. Each of those three has a live demo you can try."
     >
       <div className="border-b border-line">
         {projects.map((project, index) => (

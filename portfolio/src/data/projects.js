@@ -1,6 +1,40 @@
 // To add a GitHub button to a project, paste its repository URL into "github".
 // While "github" is null, the button is simply not shown.
+// Optional extras for bigger projects: "type", "role", "features", and
+// "liveLabel" / "liveNote" to change the link text and add a note beside it.
 export const projects = [
+  {
+    name: "Sharthy – SaaS ERP & POS Platform",
+    icon: "Store",
+    type: "Multi-tenant SaaS ERP & POS Platform",
+    description:
+      "A SaaS-based ERP and POS Progressive Web Application (PWA) designed for Indian retail shops to manage their daily business operations, inventory, staff, orders, billing, and analytics.",
+    role: {
+      title: "Frontend Developer at Serviwo",
+      summary:
+        "I contributed to building the frontend of Sharthy using React.js and TypeScript. I worked on multiple dashboard modules, management screens, forms, inventory interfaces, and analytics components.",
+    },
+    features: [
+      "Landing Page",
+      "Shop Dashboard",
+      "Order Requests (Auto Parts)",
+      "Staff Management",
+      "Add Staff Form",
+      "Staff Invitations",
+      "Roles & Permissions",
+      "Inventory Listing",
+      "Add Item Form",
+      "Revenue Analytics & Charts",
+      "Inventory Analytics",
+      "Top Customers",
+      "Recent Transactions",
+    ],
+    tech: ["React.js", "TypeScript", "Tailwind CSS", "Progressive Web App (PWA)"],
+    live: "https://autoparts.sharthy.com",
+    liveLabel: "Visit Project",
+    liveNote: "Login required to access the application",
+    github: null,
+  },
   {
     name: "TodoList / iTaskManager",
     icon: "ListChecks",

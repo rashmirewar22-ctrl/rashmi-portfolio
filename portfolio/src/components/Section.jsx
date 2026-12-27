@@ -5,7 +5,7 @@ const pad = (n) => String(n).padStart(2, "0");
 
 // Wrapper used by every section: gives it an id (for navigation links), a
 // numbered label, consistent spacing, and a big heading.
-// "accent" is the part of the title shown in gold italics.
+// "accent" is the part of the title shown in blue italics.
 export default function Section({ id, title, accent, subtitle, children }) {
   const number = navLinks.findIndex((link) => link.id === id) + 1;
 

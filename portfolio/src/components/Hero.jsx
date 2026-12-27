@@ -5,7 +5,7 @@ import { GithubIcon, LinkedinIcon } from "./Icons.jsx";
 
 const [firstName, lastName] = site.name.split(" ");
 
-// Colors for the code window: gold for text values, white for the variable name
+// Colors for the code window: blue for text values, white for the variable name
 const Str = ({ children }) => <span className="text-accent">"{children}"</span>;
 
 export default function Hero() {

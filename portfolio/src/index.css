@@ -2,16 +2,16 @@
 
 /* Our colors and fonts. Tailwind turns each one into classes,
    e.g. --color-ink  ->  bg-ink, text-ink, border-ink.
-   Want a different accent? Change --color-accent here and "GOLD" in Background.jsx. */
+   Want a different accent? Change --color-accent here and "BLUE" in Background.jsx. */
 @theme {
-  --color-ink: #080807;
-  --color-panel: #12110e;
-  --color-line: rgb(246 243 237 / 0.1);
-  --color-line-strong: rgb(246 243 237 / 0.24);
-  --color-soft: #f6f3ed;
-  --color-muted: #b0a99f;
-  --color-faint: #8f877b;
-  --color-accent: #e5b567;
+  --color-ink: #050a16;
+  --color-panel: #0b1428;
+  --color-line: rgb(219 234 254 / 0.1);
+  --color-line-strong: rgb(219 234 254 / 0.24);
+  --color-soft: #f8fbff;
+  --color-muted: #b3c0d6;
+  --color-faint: #8797b3;
+  --color-accent: #6cb0ff;
   --font-sans: "Inter", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -50,7 +50,7 @@ body {
     color: var(--color-faint);
   }
 
-  /* The gold italic words inside headings */
+  /* The blue italic words inside headings */
   .accent {
     font-family: var(--font-serif);
     font-style: italic;
@@ -62,7 +62,7 @@ body {
   .frame {
     position: relative;
     border: 1px solid var(--color-line);
-    background-color: rgb(12 11 9 / 0.55);
+    background-color: rgb(8 14 28 / 0.55);
     backdrop-filter: blur(14px);
   }
   .frame::after {
@@ -88,13 +88,13 @@ body {
 /* ---------- Background layers (see components/Background.jsx) ---------- */
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(246 243 237 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(246 243 237 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgb(219 234 254 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(219 234 254 / 0.045) 1px, transparent 1px);
   background-size: 88px 88px;
   mask-image: radial-gradient(115% 85% at 50% 0%, #000, rgb(0 0 0 / 0.35) 50%, transparent 82%);
 }
 .bg-glow {
-  background: radial-gradient(60% 55% at 50% 0%, rgb(229 181 103 / 0.13), transparent 75%);
+  background: radial-gradient(60% 55% at 50% 0%, rgb(96 165 250 / 0.13), transparent 75%);
   animation: breathe 16s ease-in-out infinite;
 }
 .bg-vignette {

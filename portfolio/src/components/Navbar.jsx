@@ -18,7 +18,7 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // Gold line along the bottom of the bar shows how far down the page you are
+  // Blue line along the bottom of the bar shows how far down the page you are
   useEffect(() => {
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;

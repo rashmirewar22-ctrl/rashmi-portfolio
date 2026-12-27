@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-// The animated backdrop: gold strands of light drawn on a <canvas> with WebGL,
+// The animated backdrop: blue strands of light drawn on a <canvas> with WebGL,
 // plus a faint grid, a soft glow and a vignette (styled in index.css).
 // If WebGL isn't available the CSS layers still look fine on their own.
 
@@ -16,8 +16,8 @@ uniform vec2 uMouse;
 uniform float uTime;
 uniform float uScroll;
 
-const vec3 GOLD = vec3(0.90, 0.71, 0.42);
-const vec3 INK = vec3(0.031, 0.031, 0.027);
+const vec3 BLUE = vec3(0.32, 0.60, 1.0);
+const vec3 INK = vec3(0.020, 0.039, 0.086);
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -56,8 +56,8 @@ void main() {
     light += lit * (0.42 * exp(-d * d / (width * width)) + 0.05 * exp(-d * 11.0));
   }
 
-  vec3 color = INK + GOLD * light * 0.62 + vec3(1.0, 0.93, 0.8) * light * light * 0.18;
-  color += GOLD * 0.035 * exp(-dot(away, away) * 6.0);
+  vec3 color = INK + BLUE * light * 0.62 + vec3(0.85, 0.93, 1.0) * light * light * 0.18;
+  color += BLUE * 0.035 * exp(-dot(away, away) * 6.0);
   color += (hash(gl_FragCoord.xy) - 0.5) / 160.0; // tiny grain hides color banding
   gl_FragColor = vec4(color, 1.0);
 }`;

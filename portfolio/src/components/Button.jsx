@@ -1,13 +1,15 @@
 // One reusable button/link component, so every button on the site looks the same.
-// variant="primary"   -> purple-to-blue gradient
-// variant="secondary" -> subtle glass button
+// variant="primary"   -> bright outline that fills on hover
+// variant="secondary" -> quiet outline
+// variant="accent"    -> gold outline
 export default function Button({ href, variant = "primary", children, className = "" }) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200";
+    "inline-flex items-center justify-center gap-2.5 border px-6 py-3 text-sm font-medium transition-colors duration-300";
 
   const variants = {
-    primary: "bg-linear-to-r from-violet to-electric text-white hover:brightness-110 hover:-translate-y-0.5",
-    secondary: "glass text-soft hover:border-violet/60 hover:bg-white/10 hover:-translate-y-0.5",
+    primary: "border-soft text-soft hover:bg-soft hover:text-ink",
+    secondary: "border-line-strong text-muted hover:border-soft hover:text-soft",
+    accent: "border-accent/60 text-accent hover:bg-accent hover:text-ink",
   };
 
   // Links that leave the site (http...) open in a new tab. Same-page (#...) and mailto: links don't.

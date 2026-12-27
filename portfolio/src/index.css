@@ -1,78 +1,148 @@
 @import "tailwindcss";
 
 /* Our colors and fonts. Tailwind turns each one into classes,
-   e.g. --color-ink  ->  bg-ink, text-ink, border-ink */
+   e.g. --color-ink  ->  bg-ink, text-ink, border-ink.
+   Want a different accent? Change --color-accent here and "GOLD" in Background.jsx. */
 @theme {
-  --color-ink: #070b1a;
-  --color-panel: #0e1430;
-  --color-line: rgb(255 255 255 / 0.1);
-  --color-soft: #e6e9f5;
-  --color-muted: #94a0c2;
-  --color-violet: #8b5cf6;
-  --color-electric: #3b82f6;
-  --font-display: "Sora", system-ui, sans-serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --color-ink: #080807;
+  --color-panel: #12110e;
+  --color-line: rgb(246 243 237 / 0.1);
+  --color-line-strong: rgb(246 243 237 / 0.24);
+  --color-soft: #f6f3ed;
+  --color-muted: #b0a99f;
+  --color-faint: #8f877b;
+  --color-accent: #e5b567;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth; /* smooth scrolling when clicking nav links */
+  background-color: var(--color-ink);
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--color-soft);
-  background-color: var(--color-ink);
-  /* Two soft glows behind the page: purple top-left, blue lower-right */
-  background-image:
-    radial-gradient(60rem 40rem at 10% -5%, rgb(139 92 246 / 0.16), transparent 60%),
-    radial-gradient(50rem 40rem at 95% 35%, rgb(59 130 246 / 0.1), transparent 60%);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
 }
 
 /* Visible keyboard focus for accessibility */
 :focus-visible {
-  outline: 2px solid var(--color-electric);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
-/* Subtle "glass" surface used on cards */
 @layer components {
-  .glass {
-    background-color: rgb(255 255 255 / 0.04);
+  /* Small uppercase monospace label */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  /* The gold italic words inside headings */
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--color-accent);
+  }
+
+  /* Framed panel with four small corner brackets */
+  .frame {
+    position: relative;
     border: 1px solid var(--color-line);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background-color: rgb(12 11 9 / 0.55);
+    backdrop-filter: blur(14px);
+  }
+  .frame::after {
+    --c: var(--color-accent);
+    content: "";
+    position: absolute;
+    inset: -1px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--c) 0 0) 0 0 / 9px 1px,
+      linear-gradient(var(--c) 0 0) 0 0 / 1px 9px,
+      linear-gradient(var(--c) 0 0) 100% 0 / 9px 1px,
+      linear-gradient(var(--c) 0 0) 100% 0 / 1px 9px,
+      linear-gradient(var(--c) 0 0) 0 100% / 9px 1px,
+      linear-gradient(var(--c) 0 0) 0 100% / 1px 9px,
+      linear-gradient(var(--c) 0 0) 100% 100% / 9px 1px,
+      linear-gradient(var(--c) 0 0) 100% 100% / 1px 9px;
+    background-repeat: no-repeat;
+    opacity: 0.75;
   }
 }
 
-/* The one entrance animation: hero content rises in, one piece after another */
+/* ---------- Background layers (see components/Background.jsx) ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(246 243 237 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(246 243 237 / 0.045) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(115% 85% at 50% 0%, #000, rgb(0 0 0 / 0.35) 50%, transparent 82%);
+}
+.bg-glow {
+  background: radial-gradient(60% 55% at 50% 0%, rgb(229 181 103 / 0.13), transparent 75%);
+  animation: breathe 16s ease-in-out infinite;
+}
+.bg-vignette {
+  background: radial-gradient(125% 90% at 50% 35%, transparent 45%, rgb(0 0 0 / 0.5) 100%);
+}
+@keyframes breathe {
+  50% { opacity: 0.55; }
+}
+
+/* ---------- Motion ---------- */
+/* Hero content rises in, one piece after another */
 @keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(18px); }
 }
 .rise {
-  animation: rise 0.7s ease-out both;
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: var(--delay, 0ms);
+}
+
+/* Sections fade up as they scroll into view (see components/Reveal.jsx) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Endless skills strip. The list is rendered twice, so -50% loops seamlessly. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-mask:hover .marquee {
+  animation-play-state: paused;
 }
 
 /* Respect people who turn off animations in their system settings */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .rise {
-    animation: none;
-  }
-  * {
-    transition-duration: 0.01ms !important;
-  }
+  html { scroll-behavior: auto; }
+  .rise, .marquee, .bg-glow { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+  * { transition-duration: 0.01ms !important; }
 }

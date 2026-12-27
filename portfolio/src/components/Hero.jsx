@@ -1,82 +1,87 @@
-import { ArrowDown, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { site } from "../data/site.js";
 import Button from "./Button.jsx";
 import { GithubIcon, LinkedinIcon } from "./Icons.jsx";
 
+const [firstName, lastName] = site.name.split(" ");
+
+// Colors for the code window: gold for text values, white for the variable name
+const Str = ({ children }) => <span className="text-accent">"{children}"</span>;
+
 export default function Hero() {
   return (
-    <section id="home" className="pb-20 pt-32 sm:pb-28 sm:pt-40">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
+    <section id="home" className="flex min-h-svh items-center pb-16 pt-32">
+      <div className="mx-auto grid w-full max-w-[1400px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         {/* Left: text. Each piece has a small --delay so they rise in one after another. */}
-        <div>
-          <p
-            className="rise glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-muted"
+        <div className="min-w-0">
+          <h1
+            className="rise text-6xl font-medium leading-[0.98] tracking-[-0.04em] sm:text-8xl"
             style={{ "--delay": "0ms" }}
           >
-            <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            Open to Junior Frontend and React roles
-          </p>
-
-          <h1
-            className="rise mt-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
-            style={{ "--delay": "100ms" }}
-          >
-            {site.name}
+            {firstName} <span className="accent tracking-[-0.02em]">{lastName}</span>
           </h1>
 
-          <p className="rise mt-4 font-display text-xl text-violet sm:text-2xl" style={{ "--delay": "200ms" }}>
+          <p className="rise mt-6 font-serif text-2xl text-soft sm:text-3xl" style={{ "--delay": "100ms" }}>
             {site.title}
           </p>
 
-          <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted" style={{ "--delay": "300ms" }}>
+          <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted" style={{ "--delay": "200ms" }}>
             I build responsive, user-friendly web applications with React.js and Tailwind CSS, and I'm looking for my
             first role as a frontend developer.
           </p>
 
-          <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ "--delay": "400ms" }}>
+          <p className="rise mt-8 flex items-center gap-4 font-medium text-accent" style={{ "--delay": "300ms" }}>
+            <span className="h-px w-10 shrink-0 bg-accent" />
+            Open to Junior Frontend and React roles
+          </p>
+
+          <div
+            className="rise mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-y border-line py-4 text-muted"
+            style={{ "--delay": "400ms" }}
+          >
+            <span className="inline-flex items-center gap-2 text-sm">
+              <MapPin size={16} className="text-accent" /> {site.location}
+            </span>
+            <span className="flex items-center gap-5 sm:ml-auto">
+              <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="transition-colors hover:text-accent">
+                <GithubIcon />
+              </a>
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="transition-colors hover:text-accent">
+                <LinkedinIcon />
+              </a>
+            </span>
+          </div>
+
+          <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ "--delay": "500ms" }}>
             <Button href="#projects">
               View my projects <ArrowDown size={16} />
             </Button>
             <Button href="#contact" variant="secondary">
-              Contact me
+              Contact me <ArrowUpRight size={16} />
             </Button>
-          </div>
-
-          <div className="rise mt-8 flex items-center gap-5 text-muted" style={{ "--delay": "500ms" }}>
-            <span className="inline-flex items-center gap-2 text-sm">
-              <MapPin size={16} /> {site.location}
-            </span>
-            <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="transition-colors hover:text-white">
-              <GithubIcon />
-            </a>
-            <a href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="transition-colors hover:text-white">
-              <LinkedinIcon />
-            </a>
           </div>
         </div>
 
-        {/* Right: a code-window card that introduces me as a JavaScript object */}
-        <div className="rise" style={{ "--delay": "300ms" }}>
-          <div className="glass overflow-hidden rounded-2xl shadow-2xl shadow-violet/10">
-            <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-              <span className="h-3 w-3 rounded-full bg-white/20" />
-              <span className="h-3 w-3 rounded-full bg-white/20" />
-              <span className="h-3 w-3 rounded-full bg-white/20" />
-              <span className="ml-3 text-xs text-muted">rashmi.js</span>
+        {/* Right: a code-window panel that introduces me as a JavaScript object */}
+        <div className="rise min-w-0" style={{ "--delay": "300ms" }}>
+          <div className="frame">
+            <div className="flex items-center gap-1.5 border-b border-line px-5 py-3.5">
+              <span className="h-2 w-2 rounded-full bg-line-strong" />
+              <span className="h-2 w-2 rounded-full bg-line-strong" />
+              <span className="h-2 w-2 rounded-full bg-line-strong" />
+              <span className="ml-3 font-mono text-[11px] text-faint">rashmi.js</span>
             </div>
-            <pre className="overflow-x-auto p-5 text-[13px] leading-7 sm:text-sm">
+            <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-8 text-muted sm:p-8 sm:text-[15px] sm:leading-9">
               <code>
-                <span className="text-violet">const</span> <span className="text-sky-300">rashmi</span> = {"{"}
-                {"\n"}  role: <span className="text-emerald-300">"Frontend Developer"</span>,
-                {"\n"}  focus: <span className="text-emerald-300">"React.js"</span>,
+                <span className="text-faint">const</span> <span className="text-soft">rashmi</span> = {"{"}
+                {"\n"}  role: <Str>Frontend Developer</Str>,
+                {"\n"}  focus: <Str>React.js</Str>,
                 {"\n"}  stack: [
-                {"\n"}    <span className="text-emerald-300">"HTML5"</span>, <span className="text-emerald-300">"CSS3"</span>,{" "}
-                <span className="text-emerald-300">"JavaScript"</span>,
-                {"\n"}    <span className="text-emerald-300">"React"</span>, <span className="text-emerald-300">"Tailwind CSS"</span>,{" "}
-                <span className="text-emerald-300">"Redux"</span>,
+                {"\n"}    <Str>HTML5</Str>, <Str>CSS3</Str>, <Str>JavaScript</Str>,
+                {"\n"}    <Str>React</Str>, <Str>Tailwind CSS</Str>, <Str>Redux</Str>,
                 {"\n"}  ],
-                {"\n"}  location: <span className="text-emerald-300">"Rajasthan, India"</span>,
-                {"\n"}  lookingFor: <span className="text-emerald-300">"Junior Frontend / React roles"</span>,
+                {"\n"}  location: <Str>Rajasthan, India</Str>,
+                {"\n"}  lookingFor: <Str>Junior Frontend / React roles</Str>,
                 {"\n"}
                 {"}"};
               </code>

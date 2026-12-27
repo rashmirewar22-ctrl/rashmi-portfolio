@@ -6,12 +6,12 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      title="Projects"
+      accent="Projects"
       subtitle="Three React applications I built and deployed. Each one has a live demo you can try."
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
+      <div className="border-b border-line">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.name} project={project} number={index + 1} />
         ))}
       </div>
     </Section>
